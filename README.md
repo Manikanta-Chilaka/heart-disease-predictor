@@ -1,130 +1,60 @@
-# 🫀 Heart Disease Prediction using Machine Learning
+# Heart Disease Predictor
 
-A machine learning web application that predicts the likelihood of heart disease based on clinical parameters. Built with Python and deployed using Streamlit.
+Predicts the likelihood of heart disease from 13 clinical measurements, using a tuned logistic regression model. A small Streamlit app (`app.py`) takes a patient's values and returns a prediction.
 
----
+## Results
 
-## 🔗 Live Demo
+Trained on the UCI heart disease dataset (303 patients, 13 features) with an 80/20 train/test split (`np.random.seed(42)`: 242 train, 61 test).
 
-👉 [Click here to try the app](#) <!-- Replace with your Streamlit app link -->
-
----
-
-## 📌 Problem Statement
-
-Heart disease is one of the leading causes of death worldwide. Early detection can significantly improve patient outcomes. This project uses supervised machine learning to predict whether a patient is likely to have heart disease based on clinical data.
-
----
-
-## 📊 Dataset
-
-- **Source:** [UCI Heart Disease Dataset](https://www.kaggle.com/datasets/johnsmith88/heart-disease-dataset)
-- **Rows:** 303 patients
-- **Target:** `1` = Heart Disease Present, `0` = No Heart Disease
-
-### Features Used
-
-| Feature | Description |
+| Model | Test accuracy |
 |---|---|
-| age | Age of the patient |
-| sex | Sex (1 = Male, 0 = Female) |
-| cp | Chest pain type (0–3) |
-| trestbps | Resting blood pressure |
-| chol | Serum cholesterol (mg/dl) |
-| fbs | Fasting blood sugar > 120 mg/dl |
-| restecg | Resting ECG results |
-| thalach | Maximum heart rate achieved |
-| exang | Exercise induced angina |
-| oldpeak | ST depression induced by exercise |
-| slope | Slope of the peak exercise ST segment |
-| ca | Number of major vessels colored by fluoroscopy |
-| thal | Thalassemia type |
+| **Logistic regression (tuned, selected)** | **88.5%** |
+| Random forest (600 trees) | 85.2% |
+| K-nearest neighbours | 68.9% |
 
----
+Selected model, on the 61-patient held-out test set:
 
-## ⚙️ Models Compared
-
-| Model | Accuracy |
+| Metric | Score |
 |---|---|
-| Logistic Regression | ~88% |
-| K-Nearest Neighbors | ~75% |
-| Random Forest Classifier | ~92–93% ✅ |
+| Accuracy | 0.885 |
+| Precision | 0.879 |
+| Recall | 0.906 |
+| F1 | 0.892 |
+| ROC-AUC | 0.928 |
 
-> ✅ **Random Forest Classifier** was selected as the final model based on highest accuracy and evaluation metrics.
+5-fold cross-validation on the full dataset: accuracy 0.845, precision 0.821, recall 0.921, F1 0.867, ROC-AUC 0.903.
 
----
+Both logistic regression and random forest were tuned (GridSearchCV and RandomizedSearchCV respectively). The tuned logistic regression (C = 0.191, liblinear solver, max_iter 2000) held up better on the test set, so it is the model saved in `heart_disease_classification.pkl` and served by the app.
 
-## 📈 Evaluation Metrics
+## Dataset
 
-- **Accuracy:** ~92–93%
-- **Precision, Recall, F1-Score** via Classification Report
-- **Confusion Matrix**
-- **ROC-AUC Curve**
+- Source: UCI Heart Disease dataset (Kaggle: `johnsmith88/heart-disease-dataset`)
+- 303 rows, 13 features
+- Target: `1` = heart disease present, `0` = absent
+- Features: age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal
 
----
+## Files
 
-## 🛠️ Tech Stack
+| File | What it is |
+|---|---|
+| `heart_disease_classification.ipynb` | EDA, model comparison, tuning and evaluation |
+| `heart_disease_classification.pkl` | Final model, loaded by the app |
+| `app.py` | Streamlit app: inputs for the 13 features, prediction |
+| `heart-disease.csv` | Dataset |
+| `heatmap.png` | Feature correlation heatmap from the notebook |
 
-- **Language:** Python
-- **Libraries:** scikit-learn, pandas, numpy, matplotlib, seaborn
-- **Web App:** Streamlit
-- **Model Saving:** Pickle
-- **Deployment:** Streamlit Community Cloud
+## Run the app
 
----
-
-## 📁 Project Structure
-
-```
-heart-disease-app/
-│
-├── app.py                          # Streamlit web application
-├── heart_disease_classification.pkl  # Saved ML model
-├── heart-disease.csv               # Dataset
-├── requirements.txt                # Dependencies
-└── README.md                       # Project documentation
+```bash
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
----
+## Notes
 
-## 🚀 Run Locally
+- With 303 patients the test set is 61 patients, so one split is noisy; the 5-fold cross-validated numbers above are the more stable estimate.
+- This is a teaching dataset, not clinical data. Not for medical use.
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/heart-disease-app.git
-   cd heart-disease-app
-   ```
+## Author
 
-2. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Run the app**
-   ```bash
-   streamlit run app.py
-   ```
-
----
-
-## 🧠 What I Learned
-
-- End-to-end ML project workflow (EDA → Modelling → Evaluation → Deployment)
-- Comparing multiple classification algorithms
-- Hyperparameter tuning using GridSearchCV and RandomizedSearchCV
-- Evaluating models beyond accuracy (Precision, Recall, ROC-AUC)
-- Deploying ML models using Streamlit
-
----
-
-## 👤 Author
-
-**Your Name**
-- LinkedIn: [linkedin.com/in/your-profile](#)
-- GitHub: [github.com/your-username](#)
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+Manikanta Chilaka — [github.com/Manikanta-Chilaka](https://github.com/Manikanta-Chilaka) · [linkedin.com/in/manikantachilaka](https://www.linkedin.com/in/manikantachilaka/)
